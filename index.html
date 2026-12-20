@@ -107,12 +107,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .gd .tx em{font-style:normal;color:var(--lime);display:block;margin-top:8px;font-size:12px;letter-spacing:.12em}
 /* account */
 .ac{max-width:380px;margin:0 auto 12px;border:1px solid rgba(216,229,146,.3);border-radius:12px;text-align:left}
-.ac>button{width:100%;padding:16px 20px;display:flex;justify-content:space-between;font-size:15px}
-.ac>button:after{content:"+";color:var(--lime);font-size:20px;line-height:1;transition:transform .25s}
-.ac.on>button:after{transform:rotate(45deg)}
+.gl{font-size:15px;line-height:1.9;color:var(--iv);margin:-4px 0 22px}.gl b{color:var(--lime);font-weight:700}
+.ac{background:rgba(216,229,146,.07);border-color:rgba(216,229,146,.55)}
+.ac>button{width:100%;padding:16px 16px 16px 20px;display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:500}
+.ac>button em{font-style:normal;font-size:13px;font-weight:500;background:var(--lime);color:var(--ink);border-radius:99px;padding:8px 14px 8px 15px;display:inline-flex;align-items:center;gap:6px;flex:none;animation:ps 2.6s ease-in-out 1.2s 3}
+.ac>button em:after{content:"+";font-size:17px;line-height:1;font-weight:400;transition:transform .25s}
+.ac.on>button em{background:transparent;color:var(--lime);box-shadow:inset 0 0 0 1px rgba(216,229,146,.6);animation:none}
+.ac.on>button em:after{transform:rotate(45deg)}
+@keyframes ps{0%,100%{box-shadow:0 0 0 0 rgba(216,229,146,.0)}50%{box-shadow:0 0 0 7px rgba(216,229,146,.22)}}
+@media(prefers-reduced-motion:reduce){.ac>button em{animation:none}}
 .ac .bd{display:none;padding:0 20px 18px}.ac.on .bd{display:block}
-.ac .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px dashed rgba(216,229,146,.2);font-size:14px}
-.ac .r small{display:block;color:var(--mut);font-size:12px}.ac .r button{padding:7px 14px;font-size:12px;border:1px solid rgba(216,229,146,.55);border-radius:99px;color:var(--lime);flex:none}
+.ac .r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px dashed rgba(216,229,146,.2);font-size:16px}
+.ac .r small{display:block;color:var(--mut);font-size:13px;margin-bottom:2px}.ac .r button{padding:9px 16px;font-size:13px;border:1px solid rgba(216,229,146,.55);border-radius:99px;color:var(--lime);flex:none}
 .ac .r button:hover,.ac .r button:active{background:var(--co);border-color:var(--co);color:var(--ink)}
 /* forms */
 label.l{display:block;font-size:13px;color:var(--mut);margin:18px 0 8px}
@@ -240,6 +246,7 @@ footer p{font-size:12px;color:var(--mut);letter-spacing:.14em}
 
 <section class="fi" id="gift">
   <h2>마음 전하실 곳</h2><div class="sub">계좌번호</div>
+  <p class="ser gl">축하의 마음을 전하고 싶은 분들을 위해 안내드려요.<br>아래 <b>계좌 보기</b> 버튼을 누르면 열려요.</p>
   <div id="acs"></div>
 </section>
 
@@ -312,7 +319,7 @@ footer p{font-size:12px;color:var(--mut);letter-spacing:.14em}
 /* ===== 설정: 배포 후 아래 값을 채워주세요 ===== */
 const SITE_URL='https://wedding-invitation-rho-sable-23.vercel.app';          /* 배포된 주소 (끝에 / 없이) */
 const SUPABASE_URL='https://uqhghtvekzpdvhafemog.supabase.co';   /* Supabase > Project Settings > API > Project URL */
-const SUPABASE_ANON_KEY='sb_publishable_l4H7MLqf8w4w9mSX1ZpGFA_VFrLReJ4';          /* 같은 화면의 anon public 키 */
+const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVxaGdodHZla3pwZHZoYWZlbW9nIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjAzODMsImV4cCI6MjExMzMzNjM4M30.nIrvhpAh0LQlp8_tPJV35pqpAE_eNQ8O4_NvXLV5wcY';          /* 같은 화면의 anon public 키 */
 const KAKAO_KEY='';                                      /* (선택) 카카오 디벨로퍼스 JavaScript 키. 비워두면 기본 공유창을 써요 */
 /* ============================================ */
 const IMG={map:'images/map.jpg',h:'images/h.jpg',sg:'images/sg.jpg',rn:'images/rn.jpg',b:'images/b.jpg',m1:'images/m1.jpg',c:'images/c.jpg',w1:'images/w1.jpg',cl:'images/cl.jpg',f:'images/f.jpg',n1:'images/n1.jpg',l:'images/l.jpg',bb:'images/bb.jpg',bk:'images/bk.jpg',k:'images/k.jpg',rg:'images/rg.jpg'};
@@ -346,8 +353,8 @@ tick();setInterval(tick,1000);
 /* map links */
 $('#nav').href='https://map.naver.com/p/search/'+q('트라디노이 강남');$('#nv').href='https://map.naver.com/p/search/'+q('트라디노이 강남');$('#km').href='https://map.kakao.com/?q='+q('트라디노이 도곡로99길 16');
 /* accounts */
-$('#acs').innerHTML=Object.entries(C.acc).filter(([,l])=>l.length).map(([s,l])=>`<div class="ac"><button aria-expanded="false">${s}</button><div class="bd">${l.map(([w,b,a])=>`<div class="r"><div><small>${w}</small>${b} ${a}</div><button data-c="${b} ${a}">복사</button></div>`).join('')}</div></div>`).join('');
-document.querySelectorAll('.ac>button').forEach(b=>b.onclick=()=>{const a=b.parentNode;a.classList.toggle('on');b.setAttribute('aria-expanded',a.classList.contains('on'))});
+$('#acs').innerHTML=Object.entries(C.acc).filter(([,l])=>l.length).map(([s,l])=>`<div class="ac"><button aria-expanded="false"><span>${s} 계좌</span><em>계좌 보기</em></button><div class="bd">${l.map(([w,b,a])=>`<div class="r"><div><small>${w}</small>${b} ${a}</div><button data-c="${b} ${a}">복사</button></div>`).join('')}</div></div>`).join('');
+document.querySelectorAll('.ac>button').forEach(b=>b.onclick=()=>{const a=b.parentNode;a.classList.toggle('on');const o=a.classList.contains('on');b.setAttribute('aria-expanded',o);b.querySelector('em').firstChild.textContent=o?'닫기':'계좌 보기'});
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>copy(b.dataset.c).then(()=>toast('계좌번호를 복사했어요')));
 /* share */
 $('#cp').onclick=()=>copy(SITE_URL.includes('YOUR-')?location.href:SITE_URL).then(()=>toast('링크를 복사했어요'));
@@ -369,7 +376,12 @@ $('#rf').onsubmit=async e=>{e.preventDefault();const f=e.target,name=$('#rn').va
   ls('rsvpDone','1');if($('#hide').checked)ls('rsvpHide',day());close($('#rs'));toast('마음 전달 완료. 고마워요');f.reset();document.querySelectorAll('.in').forEach(i=>i.className='in')}
  catch(x){toast('지금은 전달이 안 돼요. 잠시 뒤 다시 시도해주세요')}};
 $('#hide').onchange=e=>{if(e.target.checked)ls('rsvpHide',day())};
-setTimeout(()=>{if(ls('rsvpHide')!==day()&&!ls('rsvpDone')&&!document.querySelector('.ov.on'))open('rs')},2000);
+/* 참석 팝업: 계좌 안내를 지나 '참석 여부' 구간에 도달했을 때 한 번만 */
+(()=>{let fired=false;const sec=$('#rsvp');
+ const chk=()=>{if(fired)return;const r=sec.getBoundingClientRect();
+  if(r.top<innerHeight*.55){fired=true;removeEventListener('scroll',chk);
+   setTimeout(()=>{if(ls('rsvpHide')!==day()&&!ls('rsvpDone')&&!document.querySelector('.ov.on'))open('rs')},700)}};
+ addEventListener('scroll',chk,{passive:true});chk()})();
 /* guestbook */
 const COL=['#f7f6ef','#f3a5c6','#c4b4fb','#82d0f7','#d9e68c','#f4c98a'],M=new Map();
 function draw(){const l=[...M.values()].sort((a,b)=>b.created-a.created);const box=$('#ms');box.textContent='';if(!l.length){box.style.columns='1';box.innerHTML='<p class="empty" style="text-align:center">첫 축하 메시지를 남겨주세요</p>';return}box.style.columns='';
@@ -383,7 +395,7 @@ const norm=r=>({...r,created:Date.parse(r.created_at)||Date.now()});
  const r=await sb.from('guestbook_messages').select('*').order('created_at',{ascending:false}).limit(300);
  if(!r.error){(r.data||[]).forEach(x=>M.set(x.id,norm(x)));draw()}
  sb.channel('gb').on('postgres_changes',{event:'INSERT',schema:'public',table:'guestbook_messages'},p=>{M.set(p.new.id,norm(p.new));draw()}).subscribe();
-            setInterval(async()=>{if(document.hidden)return;const q=await sb.from('guestbook_messages').select('*').order('created_at',{ascending:false}).limit(300);if(!q.error){(q.data||[]).forEach(x=>M.set(x.id,norm(x)));draw()}},10000);
+ setInterval(async()=>{if(document.hidden)return;const q=await sb.from('guestbook_messages').select('*').order('created_at',{ascending:false}).limit(300);if(!q.error){(q.data||[]).forEach(x=>M.set(x.id,norm(x)));draw()}},10000);
 })();
 /* fade in */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.fi').forEach(n=>io.observe(n));
