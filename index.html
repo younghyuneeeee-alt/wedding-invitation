@@ -383,6 +383,7 @@ const norm=r=>({...r,created:Date.parse(r.created_at)||Date.now()});
  const r=await sb.from('guestbook_messages').select('*').order('created_at',{ascending:false}).limit(300);
  if(!r.error){(r.data||[]).forEach(x=>M.set(x.id,norm(x)));draw()}
  sb.channel('gb').on('postgres_changes',{event:'INSERT',schema:'public',table:'guestbook_messages'},p=>{M.set(p.new.id,norm(p.new));draw()}).subscribe();
+            setInterval(async()=>{if(document.hidden)return;const q=await sb.from('guestbook_messages').select('*').order('created_at',{ascending:false}).limit(300);if(!q.error){(q.data||[]).forEach(x=>M.set(x.id,norm(x)));draw()}},10000);
 })();
 /* fade in */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.fi').forEach(n=>io.observe(n));
